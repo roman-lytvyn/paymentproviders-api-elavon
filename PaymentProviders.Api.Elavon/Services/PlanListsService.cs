@@ -18,5 +18,5 @@ public sealed partial class PlanListsService
 
     /// <summary>Retrieve PlanLists.</summary>
     public Task<ElavonResponse<PagedListOfPlanLists>> ListAsync(PlanListsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.PlanListsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.PlanListsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }

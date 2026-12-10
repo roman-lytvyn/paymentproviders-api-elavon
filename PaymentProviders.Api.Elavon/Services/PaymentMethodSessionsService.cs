@@ -14,7 +14,7 @@ public sealed partial class PaymentMethodSessionsService
 
     /// <summary>Retrieve Payment Method Sessions. Retrieves all Payment Method Sessions. Supported Filter: * paymentMethodLink_eq_id * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfPaymentMethodSessions>> ListAsync(PaymentMethodSessionsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.PaymentMethodSessionsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.PaymentMethodSessionsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create PaymentMethodSession. Create a payment method session.</summary>
     public Task<ElavonResponse<PaymentMethodSessionInput>> CreateAsync(PaymentMethodSessionInput? request = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

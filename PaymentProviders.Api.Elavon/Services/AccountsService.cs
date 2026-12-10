@@ -18,5 +18,5 @@ public sealed partial class AccountsService
 
     /// <summary>Retrieve Accounts. Retrieve a list of all accounts. Supported Filter: * processorAccounts_contains_id</summary>
     public Task<ElavonResponse<PagedListOfAccounts>> ListAsync(AccountsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.AccountsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.AccountsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }

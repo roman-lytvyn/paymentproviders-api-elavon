@@ -14,7 +14,7 @@ public sealed partial class PlansService
 
     /// <summary>Retrieve Plans. Retrieve all Plans. Supported Filter: * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfPlans>> ListAsync(PlansListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.PlansApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.PlansApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create Plan. Creates a Plan.</summary>
     public Task<ElavonResponse<Plan>> CreateAsync(PlanInput request, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

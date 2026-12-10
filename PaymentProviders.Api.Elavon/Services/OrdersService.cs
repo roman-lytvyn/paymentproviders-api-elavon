@@ -14,7 +14,7 @@ public sealed partial class OrdersService
 
     /// <summary>Retrieve Orders. Retrieves all Orders. Supported Filter: * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfOrders>> ListAsync(OrdersListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.OrdersApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.OrdersApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create Order. Creates an order.</summary>
     public Task<ElavonResponse<Order>> CreateAsync(OrderInput? request = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

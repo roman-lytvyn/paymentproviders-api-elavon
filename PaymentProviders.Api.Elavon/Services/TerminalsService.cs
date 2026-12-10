@@ -14,7 +14,7 @@ public sealed partial class TerminalsService
 
     /// <summary>Retrieve Terminals. Retrieve a list of all terminals.</summary>
     public Task<ElavonResponse<PagedListOfTerminals>> ListAsync(TerminalsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.TerminalsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.TerminalsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Retrieve Terminal details. Retrieve terminal resource by ID.</summary>
     public Task<ElavonResponse<Terminal>> GetAsync(string id, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
@@ -26,7 +26,7 @@ public sealed partial class TerminalsService
 
     /// <summary>Retrieve EMV keys. Retrieve a list of all EMV keys.</summary>
     public Task<ElavonResponse<PagedListOfEmvKeys>> ListEmvKeysAsync(string id, TerminalsListEmvKeysOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.TerminalsApi.ListEmvKeys(id, ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.TerminalsApi.ListEmvKeys(id, ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Retrieve Provisioning Code. Retrieve the provisioning code.</summary>
     public Task<ElavonResponse<ProvisioningCode>> ListProvisioningCodesAsync(string id, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

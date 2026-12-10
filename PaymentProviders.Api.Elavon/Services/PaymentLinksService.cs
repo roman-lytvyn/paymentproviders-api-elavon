@@ -14,7 +14,7 @@ public sealed partial class PaymentLinksService
 
     /// <summary>Retrieve PaymentLinks. Get a list of Payment Links. Supported Filter: * account_eq_id * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfPaymentLinks>> ListAsync(PaymentLinksListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.PaymentLinksApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.PaymentLinksApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create PaymentLink. Create a Payment Link.</summary>
     public Task<ElavonResponse<PaymentLink>> CreateAsync(PaymentLinkInput? request = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

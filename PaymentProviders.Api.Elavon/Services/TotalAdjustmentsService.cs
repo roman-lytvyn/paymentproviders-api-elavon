@@ -14,7 +14,7 @@ public sealed partial class TotalAdjustmentsService
 
     /// <summary>Retrieve Total Adjustments. Retrieve all adjustments</summary>
     public Task<ElavonResponse<PagedListOfTotalAdjustments>> ListTotalAdjustmentsAsync(string id, TotalAdjustmentsListTotalAdjustmentsOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.TotalAdjustmentsApi.ListTotalAdjustments(id, ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.TotalAdjustmentsApi.ListTotalAdjustments(id, ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create total adjustment. Adjust the transaction's total/tip amount.</summary>
     public Task<ElavonResponse<TotalAdjustment>> CreateAsync(TotalAdjustmentInput request, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

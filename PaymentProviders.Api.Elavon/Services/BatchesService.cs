@@ -18,5 +18,5 @@ public sealed partial class BatchesService
 
     /// <summary>Retrieve Batches. Retrieve a list of batches in descending chronological order. Supported Filter: * id_in_string * account_eq_id * createdAt_ge|gt|le|lt_timestamp * state_in_string</summary>
     public Task<ElavonResponse<PagedListOfBatches>> ListAsync(BatchesListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.BatchesApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.BatchesApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }

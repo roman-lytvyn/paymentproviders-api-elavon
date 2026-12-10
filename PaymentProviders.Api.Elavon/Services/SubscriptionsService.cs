@@ -14,7 +14,7 @@ public sealed partial class SubscriptionsService
 
     /// <summary>Retrieve Subscriptions. Retrieve all subscriptions. Supported Filter: * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfSubscriptions>> ListAsync(SubscriptionsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.SubscriptionsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.SubscriptionsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create Subscription. Create a subscription for a customer. The subscription will generate recurring payments based on timing and amount details from a plan and using a specific stored card for the payment.</summary>
     public Task<ElavonResponse<Subscription>> CreateAsync(SubscriptionInput request, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

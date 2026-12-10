@@ -18,5 +18,5 @@ public sealed partial class NotificationsService
 
     /// <summary>Retrieve Notifications. Get a list of Notifications. Supported Filter: * createdAt_ge|gt|le|lt_timestamp</summary>
     public Task<ElavonResponse<PagedListOfNotifications>> ListAsync(NotificationsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.NotificationsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.NotificationsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }

@@ -14,7 +14,7 @@ public sealed partial class ProcessorAccountsService
 
     /// <summary>Retrieve ProcessorAccounts. Retrieve all processor accounts. This resource is filterable.</summary>
     public Task<ElavonResponse<PagedListOfProcessorAccounts>> ListAsync(ProcessorAccountsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.ProcessorAccountsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.ProcessorAccountsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Retrieve ProcessorAccount. Retrieve a Processor Account by resource ID.</summary>
     public Task<ElavonResponse<ProcessorAccount>> GetAsync(string id, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

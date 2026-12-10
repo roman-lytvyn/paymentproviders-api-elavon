@@ -14,7 +14,7 @@ public sealed partial class ManualBatchesService
 
     /// <summary>Retrieve Manual Batches. Retrieve a list of manual batches. Supported Filter: * id_in_string * account_eq_id * createdAt_ge|gt|le|lt_timestamp</summary>
     public Task<ElavonResponse<PagedListOfManualBatches>> ListAsync(ManualBatchesListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.ManualBatchesApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.ManualBatchesApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create Manual Batch. Mark transactions for manual settlement.</summary>
     public Task<ElavonResponse<ManualBatch>> CreateAsync(ManualBatchInput? request = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

@@ -14,7 +14,7 @@ public sealed partial class MerchantsService
 
     /// <summary>Retrieve Merchants. Return the merchant based on the merchantAlias used to authenticate.</summary>
     public Task<ElavonResponse<PagedListOfMerchants>> ListAsync(MerchantsListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.MerchantsApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.MerchantsApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Retrieve Merchant. Retrieve a Merchant</summary>
     public Task<ElavonResponse<Merchant>> GetAsync(string id, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

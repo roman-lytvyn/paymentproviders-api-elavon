@@ -14,7 +14,7 @@ public sealed partial class ShoppersService
 
     /// <summary>Retrieve Shoppers. Retrieve a list of all shoppers. Supported Filter: * customReference_eq_string</summary>
     public Task<ElavonResponse<PagedListOfShoppers>> ListAsync(ShoppersListOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.ShoppersApi.List(ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.ShoppersApi.List(ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Create Shopper. Create a Shopper resource.</summary>
     public Task<ElavonResponse<Shopper>> CreateAsync(Shopper request, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
@@ -34,5 +34,5 @@ public sealed partial class ShoppersService
 
     /// <summary>Retrieve Shoppers StoredCards. Retrieve a list of Stored Cards associated with a Shopper.</summary>
     public Task<ElavonResponse<PagedListOfStoredCards>> ListStoredCardsAsync(string id, ShoppersListStoredCardsOptions? options = null, ElavonRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.ShoppersApi.ListStoredCards(id, ElavonQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.ShoppersApi.ListStoredCards(id, ElavonQuery.From(ElavonQueries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }
