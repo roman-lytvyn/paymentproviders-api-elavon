@@ -22,7 +22,10 @@ dotnet add package PaymentProviders.Api.Elavon
 
 ## Quick start
 
-Use the merchant alias and its secret key from the Elavon Payment Gateway portal.
+1. Sign in to the Elavon Payment Gateway portal ([demo](https://demo.convergepay.com/) or
+   [production](https://www.convergepay.com/)). Elavon shows the merchant alias and its secret key on the credentials
+   page of the terminal. See the [Elavon developer portal](https://developer.elavon.com/).
+2. Create the client:
 
 ```csharp
 var elavon = ElavonApiClient.Create(merchantAlias, secretKey);
