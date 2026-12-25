@@ -1,93 +1,177 @@
-# elavon
+# Elavon Payment Gateway API client for .NET
 
-Typed .NET client for the Elavon Payment Gateway (EPG) REST API
+[![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Felavon?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/elavon/-/pipelines)
+[![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Felavon?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/elavon/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Felavon%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/elavon/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Elavon)](https://www.nuget.org/packages/PaymentProviders.Api.Elavon)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/elavon/-/blob/main/LICENSE)
 
-## Getting started
+A typed client for the [Elavon Payment Gateway (EPG) REST API](https://developer.elavon.com): transactions, orders,
+payment sessions, hosted and stored cards, shoppers, subscriptions and plans, payment links, batches, wallets
+(Apple Pay, Google Pay, Paze), surcharge and forex advices, terminals and notifications.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.lytvyn.org/payments/api/elavon.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.lytvyn.org/payments/api/elavon/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Grouped by resource.** `client.Transactions`, `client.Orders`, `client.StoredCards`, `client.Shoppers`, each behind its own interface.
+- **No exceptions for API errors.** Every call returns a response that holds either the result or Elavon's failures.
+- **Runs almost anywhere.** Targets `netstandard2.0` and `net10.0`.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```shell
+dotnet add package PaymentProviders.Api.Elavon
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Quick start
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+1. Sign in to the Elavon Payment Gateway portal ([demo](https://demo.convergepay.com/) or
+   [production](https://www.convergepay.com/)) and open the credentials page of the terminal.
+2. Copy the merchant alias and its secret key from that page. The [Elavon developer portal](https://developer.elavon.com/)
+   explains where they are shown.
+3. Create the client and read a transaction:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```csharp
+using PaymentProviders.Api.Elavon;
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+var elavon = ElavonApiClient.Create(merchantAlias, secretKey);
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+var transaction = await elavon.Transactions.GetAsync(transactionId);
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+if (transaction.IsSuccess)
+    Console.WriteLine(transaction.Value!.State);
+else
+    Console.WriteLine(transaction.Error);
+```
+
+The client uses the sandbox by default. Pass `ElavonEnvironment.Live` as the third argument for real payments. Every call
+sends `Accept-Version: 1`; change it with `ElavonApiSettings.ApiVersion`, or for one call with `ElavonRequestOptions.ApiVersion`.
+
+## Common tasks
+
+### Create an order
+
+```csharp
+var order = await elavon.Orders.CreateAsync(new OrderInput
+{
+    Total = new PositiveAmountAndCurrency { Amount = "42.00", CurrencyCode = "USD" },
+    Description = "Order 1001",
+    OrderReference = "1001"
+});
+```
+
+### Charge a transaction
+
+```csharp
+var transaction = await elavon.Transactions.CreateAsync(new TransactionInput { Type = "sale" });
+```
+
+### Save a card and delete it again
+
+```csharp
+var card = await elavon.StoredCards.CreateAsync(storedCardInput);
+
+await elavon.StoredCards.DeleteAsync(card.Value!.Id!);
+```
+
+### Walk through a list
+
+```csharp
+var page = await elavon.Orders.ListAsync();
+```
+
+## Handling responses
+
+Calls return `ElavonResponse<T>`, or `ElavonResponse` when Elavon sends nothing back.
+
+| Member | Meaning |
+|---|---|
+| `IsSuccess` | `true` when Elavon accepted the request |
+| `StatusCode` | HTTP status code of the answer |
+| `Value` | the result, `null` when the call failed |
+| `Error` | what Elavon reported (`Status`, `Detail`, `Failures`), `null` when the call succeeded |
+
+```csharp
+var response = await elavon.Orders.GetAsync(orderId);
+
+if (!response.IsSuccess)
+    Console.WriteLine($"{response.StatusCode}: {response.Error?.Code} {response.Error?.Detail}");
+```
+
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var order = await elavon.Orders.GetAsync(orderId, cancellationToken: timeout.Token);
+```
+
+The request timeout and the base address are settings. The third argument of the constructor takes your own
+`HttpMessageHandler`, for example for a proxy:
+
+```csharp
+var elavon = new ElavonApiClient(new ElavonApiSettings
+{
+    MerchantAlias = merchantAlias,
+    SecretKey = secretKey,
+    Timeout = TimeSpan.FromSeconds(30)
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
+## Webhooks
+
+The Elavon Payment Gateway API has no signed webhook payload to verify. When Elavon tells you about a notification, read it
+with `elavon.Notifications.GetAsync(id)` and act on what the API returns, not on the incoming request.
+
+## Logging
+
+Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
+to see every request and response:
+
+```csharp
+using PaymentProviders.Api.Core;
+
+public class ConsoleApiLogger : IApiLogger
+{
+    public Task LogAsync(ApiLogItem item)
+    {
+        Console.WriteLine($"{item.Request?.Method} {item.Request?.Uri} -> {(int?)item.Response?.StatusCode} in {item.Duration.TotalMilliseconds:F0} ms");
+        return Task.CompletedTask;
+    }
+}
+```
+
+```csharp
+var elavon = new ElavonApiClient(new ElavonApiSettings { MerchantAlias = merchantAlias, SecretKey = secretKey }, new ConsoleApiLogger());
+```
+
+> **Careful:** headers and bodies contain your credentials, card data and personal data. Do not write them to logs as
+> they are.
+
+## Running the tests
+
+The unit tests need no Elavon account:
+
+```
+dotnet test PaymentProviders.Api.Elavon.UnitTests
+```
+
+The integration tests call the Elavon sandbox. Provide the merchant alias and secret key through the
+ELAVON_MERCHANT_ALIAS and ELAVON_SECRET_KEY environment variables (or a JSON file with merchantAlias and secretKey
+members, named by ELAVON_KEY_FILE) and run:
+
+```
+dotnet test PaymentProviders.Api.Elavon.IntegrationTests
+```
+
+Without credentials these tests are skipped. Every endpoint of the client is called, or listed with the reason in
+SandboxLimits.cs; the run writes `endpoints.txt`, which feeds the endpoints badge above.
+
+## Test coverage
+
+The client is covered by unit tests only. Its endpoints were not exercised against a live sandbox, and receiving real
+webhooks was not verified, because Elavon has temporarily closed the creation of test accounts. Request and response models follow the provider's published API
+specification, so expect to find differences when you run it against a real account, and please report them.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[MIT](https://git.lytvyn.org/payments/api/elavon/-/blob/main/LICENSE)
