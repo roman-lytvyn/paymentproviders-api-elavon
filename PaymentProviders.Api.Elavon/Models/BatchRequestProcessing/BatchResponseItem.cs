@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -19,5 +20,6 @@ public class BatchResponseItem
 
     /// <summary>response body returned for the individual request.</summary>
     [JsonProperty("body")]
-    public Dictionary<string, dynamic>? Body { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Body { get; set; }
 }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -15,5 +16,6 @@ public class StoredCardUpdate
 
     /// <summary>Custom fields, an object containing arbitrary string values. Field names and values must not exceed 64 and 1024 characters, respectively.</summary>
     [JsonProperty("customFields")]
-    public dynamic? CustomFields { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? CustomFields { get; set; }
 }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -6,7 +7,8 @@ public class ProvisioningCode
 {
     /// <summary>Terminal Resource URL</summary>
     [JsonProperty("terminal")]
-    public dynamic? Terminal { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Terminal { get; set; }
 
     [JsonProperty("code")]
     public string? Code { get; set; }

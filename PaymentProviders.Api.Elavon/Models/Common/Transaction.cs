@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -72,7 +73,8 @@ public class Transaction
 
     /// <summary>Terminal Resource URL</summary>
     [JsonProperty("terminal")]
-    public dynamic? Terminal { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Terminal { get; set; }
 
     /// <summary>Transaction total</summary>
     [JsonProperty("total")]

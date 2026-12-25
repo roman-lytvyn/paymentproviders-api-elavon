@@ -1,11 +1,13 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
 public class EncryptedData
 {
     [JsonProperty("keySerialNumber")]
-    public dynamic? KeySerialNumber { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? KeySerialNumber { get; set; }
 
     /// <seealso cref="DeviceFormat"/>
     [JsonProperty("deviceFormat")]

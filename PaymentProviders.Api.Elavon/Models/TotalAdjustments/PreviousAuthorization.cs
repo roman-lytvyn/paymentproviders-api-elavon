@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -12,11 +13,13 @@ public class PreviousAuthorization
 
     /// <summary>The total amount authorized for the transaction.</summary>
     [JsonProperty("total")]
-    public Dictionary<string, dynamic>? Total { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Total { get; set; }
 
     /// <summary>The transaction total in the card issuer’s currency.</summary>
     [JsonProperty("issuerTotal")]
-    public Dictionary<string, dynamic>? IssuerTotal { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? IssuerTotal { get; set; }
 
     /// <summary>The authorization code returned by the card issuer for the transaction.</summary>
     [JsonProperty("authorizationCode")]

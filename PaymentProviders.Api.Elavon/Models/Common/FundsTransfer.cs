@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -28,11 +29,13 @@ public class FundsTransfer
 
     /// <summary>Sender contact details</summary>
     [JsonProperty("sender")]
-    public Dictionary<string, dynamic>? Sender { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Sender { get; set; }
 
     /// <summary>Receiver contact details</summary>
     [JsonProperty("receiver")]
-    public Dictionary<string, dynamic>? Receiver { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Receiver { get; set; }
 
     /// <summary>Funding reference number</summary>
     [JsonProperty("fundingReferenceNumber")]

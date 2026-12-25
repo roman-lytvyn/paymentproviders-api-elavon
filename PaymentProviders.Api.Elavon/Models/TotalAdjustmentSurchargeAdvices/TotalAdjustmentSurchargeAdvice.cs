@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Elavon.Transport;
 
 namespace PaymentProviders.Api.Elavon.Models;
 
@@ -40,7 +41,8 @@ public class TotalAdjustmentSurchargeAdvice
 
     /// <summary>The merchant's surcharge rate</summary>
     [JsonProperty("surchargeRate")]
-    public dynamic? SurchargeRate { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SurchargeRate { get; set; }
 
     /// <summary>The calculated surcharge total</summary>
     [JsonProperty("surchargeTotal")]
