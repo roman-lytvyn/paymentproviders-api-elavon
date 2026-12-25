@@ -166,6 +166,12 @@ dotnet test PaymentProviders.Api.Elavon.IntegrationTests
 Without credentials these tests are skipped. Every endpoint of the client is called, or listed with the reason in
 SandboxLimits.cs; the run writes `endpoints.txt`, which feeds the endpoints badge above.
 
+## Test coverage
+
+The client is covered by unit tests only. Its endpoints were not exercised against a live sandbox, and receiving real
+webhooks was not verified, because Elavon has temporarily closed the creation of test accounts. Request and response models follow the provider's published API
+specification, so expect to find differences when you run it against a real account, and please report them.
+
 ## License
 
 [MIT](https://git.lytvyn.org/payments/api/elavon/-/blob/main/LICENSE)
